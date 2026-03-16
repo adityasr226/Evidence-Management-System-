@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload and Download</title>
+</head>
+<body>
+
+    <h2>Upload a File</h2>
+    <input type="file" id="fileInput">
+    <br><br>
+    <button id="uploadBtn">Upload</button>
+
+    <h2>Download the Uploaded File</h2>
+    <a id="downloadLink" style="display:none;">Download File</a>
+
+    <script>
+        document.getElementById('uploadBtn').addEventListener('click', function() {
+            var fileInput = document.getElementById('fileInput');
+            var file = fileInput.files[0];
+
+            if (file) {
+                // Create a URL for the file
+                var fileUrl = URL.createObjectURL(file);
+
+                // Set the download link
+                var downloadLink = document.getElementById('downloadLink');
+                downloadLink.href = fileUrl;
+                downloadLink.download = file.name;
+                downloadLink.textContent = 'Download ' + file.name;
+                downloadLink.style.display = 'inline';
+            }
+        });
+    </script>
+
+</body>
+</html>

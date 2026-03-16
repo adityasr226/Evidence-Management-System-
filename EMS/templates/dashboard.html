@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Welcome to Dashboard</h1>
+    <ul>
+        <li><a href="/view_profile.html">View Profile</a></li>
+        <li><a href="upload.html">Upload Evidence</a></li>
+        <li><a href="/check_evidence">Check Evidence</a></li>
+        <li><a href="/send_evidence">Send Evidence</a></li>
+    </ul>
+    <a href="/logout">Logout</a>
+</body>
+</html>
